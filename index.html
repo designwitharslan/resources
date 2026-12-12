@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the resource · Arslan Saleem</title>
+<meta name="claude:search" content="A one-page resource unlock site. A visitor pastes the link of an X post they came from, follows the author, and the free resource from that post is revealed. Dark page with a large serif headline, a paste box and three numbered steps, similar to a link-in-bio or lead gate page.">
+<meta name="description" content="Paste the link to the post you came from and get the free resource from it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#151517;--line:#28282d;--ink:#f3f1ec;--mute:#9c9ba3;--acc:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:620px;margin:0 auto;padding:28px 20px 60px}
+.who{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.av{width:44px;height:44px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:800;color:#140800}
+.who b{display:block;font-size:16px}.who span{color:var(--mute);font-size:14px}
+h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(44px,10vw,64px);line-height:1;margin:48px 0 12px;letter-spacing:-.01em}
+h1 i{color:var(--mute)}
+.lead{color:var(--mute);margin:0 0 28px;font-size:17px}
+</style>
+<div class="wrap">
+  <a class="who" href="https://x.com/arslanmeta"><div class="av" aria-hidden="true">A</div><div><b>Arslan Saleem</b><span>@arslanmeta</span></div></a>
+  <h1>Paste the link to the post <i>you came from</i></h1>
+  <p class="lead">and get the resource from it.</p>
+
+<style>
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px}
+.card input{width:100%;background:#0e0e10;border:1px solid var(--line);border-radius:12px;padding:15px 16px;font-size:16px}
+.card input::placeholder{color:#5f5e66}
+.go{border:0;border-radius:12px;background:var(--acc);color:#140800;font-weight:800;min-height:52px;font-size:16px;cursor:pointer}
+.go:disabled{opacity:.5;cursor:default}
+.hint{font-size:14px;color:var(--mute);margin:12px 2px 0}
+.err{color:#ff8a8a;font-size:14px;margin:0;display:none}
+.step2,.res{display:none}
+.step2 p{margin:0;font-size:15px}
+.fol{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;min-height:52px;background:var(--ink);color:#0b0b0c;font-weight:800;text-decoration:none}
+.wait{font-size:14px;color:var(--mute);text-align:center;min-height:20px}
+.res h2{margin:0;font-size:22px;font-weight:800}
+.res .tag{font-size:13px;color:var(--acc);font-weight:700}
+.res p{margin:0;color:var(--mute)}
+.res a.open{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:var(--acc);color:#140800;font-weight:800;text-decoration:none}
+.res .url{font-size:13px;color:var(--mute);word-break:break-all;text-align:center}
+.again{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;justify-self:center;min-height:44px}
+</style>
+  <form class="card" id="s1">
+    <label for="link" class="sr" style="position:absolute;left:-9999px">Post link</label>
+    <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://x.com/arslanmeta/status/..." required>
+    <p class="err" id="err" role="alert"></p>
+    <button class="go" id="go">Get resource</button>
+  </form>
+  <p class="hint" id="hint">On the post, tap the share icon, then <b style="color:var(--ink)">Copy link</b>.</p>
+
+  <div class="card step2" id="s2">
+    <p>One step left: follow me on X to unlock it. I post a free resource like this most days.</p>
+    <a class="fol" id="fol" href="https://x.com/intent/follow?screen_name=arslanmeta" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-6.9-6.1 6.9H1.4l7.9-9L.9 2.3h7l4.8 6.3 5.5-6.3Zm-1.2 17.4h1.9L6.9 4.2H4.9l12.1 15.5Z"/></svg>Follow @arslanmeta</a>
+    <div class="wait" id="wait" role="status"></div>
+  </div>
+
+  <div class="card res" id="s3" aria-live="polite"></div>
+
+<style>
+.how{margin-top:56px}
+.how h3{font-size:13px;color:var(--mute);font-weight:700;margin:0 0 14px;text-align:center}
+.steps{display:grid;gap:10px}
+.st{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.st b{flex:none;width:30px;height:30px;border-radius:50%;background:#2a1a10;color:var(--acc);display:grid;place-items:center;font-size:14px}
+.st span{font-size:15px}
+footer{margin-top:48px;text-align:center;color:var(--mute);font-size:13px}
+footer a{color:var(--ink)}
+</style>
+  <section class="how" aria-label="How it works">
+    <h3>How it works</h3>
+    <div class="steps">
+      <div class="st"><b>1</b><span>Copy the link to the post you saw</span></div>
+      <div class="st"><b>2</b><span>Paste it above and follow @arslanmeta</span></div>
+      <div class="st"><b>3</b><span>The resource unlocks right here</span></div>
+    </div>
+  </section>
+  <footer>Free resources for designers, indie devs and game devs. By <a href="https://x.com/arslanmeta">Arslan Saleem</a>.</footer>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let RES=[],pick=null;
+const ready=fetch('resources.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{RES=Array.isArray(d)?d:[]}).catch(()=>{RES=[]});
+const followed=()=>{try{return localStorage.getItem('fol')=='1'}catch(e){return false}};
+const markFollowed=()=>{try{localStorage.setItem('fol','1')}catch(e){}};
+function idFrom(t){const m=String(t).match(/(?:x|twitter)\.com\/[^/\s]+\/status(?:es)?\/(\d{5,25})/i);return m?m[1]:null}
+function err(t){$('err').textContent=t;$('err').style.display=t?'block':'none'}
+function show(n){$('s1').style.display=n==1?'':'none';$('hint').style.display=n==1?'':'none';$('s2').style.display=n==2?'grid':'none';$('s3').style.display=n==3?'grid':'none'}
+function reveal(){
+  const r=pick,s3=$('s3');s3.textContent='';
+  const add=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;s3.appendChild(e);return e};
+  if(r.for)add('span','tag',r.for);
+  add('h2',null,r.title||'Your resource');
+  if(r.note)add('p',null,r.note);
+  const a=add('a','open','Open the resource');a.href=r.url;a.target='_blank';a.rel='noopener';
+  add('span','url',r.url);
+  const b=add('button','again','Get another one');b.type='button';b.onclick=()=>{$('link').value='';err('');show(1);$('link').focus()};
+  show(3);
+}
+$('s1').addEventListener('submit',async e=>{
+  e.preventDefault();err('');
+  const id=idFrom($('link').value);
+  if(!id){err('That doesn’t look like a post link. On the post, tap share, then Copy link.');return}
+  await ready;
+  pick=RES.find(r=>String(r.post)==id);
+  if(!pick){err('This post doesn’t have a resource on this page yet. Check you copied the link to the right post.');return}
+  if(followed()){reveal();return}
+  show(2);
+});
+$('fol').addEventListener('click',()=>{
+  let n=5;$('wait').textContent=`Unlocking in ${n}s…`;
+  const t=setInterval(()=>{n--;if(n>0){$('wait').textContent=`Unlocking in ${n}s…`}else{clearInterval(t);markFollowed();reveal()}},1000);
+});
+}
+</script>
+</body>
+</html>
