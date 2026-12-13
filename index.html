@@ -46,6 +46,12 @@ h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(42px,10v
 .open{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:12px;background:var(--acc);color:#140800;font-weight:800;text-decoration:none;font-size:16px}
 .link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;justify-self:center;min-height:44px}
 .done .lock{border-style:solid;border-color:#3a2a1c}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:n}
+.items li{counter-increment:n}
+.items a{display:grid;grid-template-columns:30px 1fr;column-gap:10px;padding:14px;border-radius:12px;background:#0e0e10;border:1px solid var(--line);text-decoration:none;color:inherit;min-height:44px}
+.items a::before{content:counter(n,decimal-leading-zero);grid-row:span 2;color:var(--acc);font-weight:800;font-size:14px;padding-top:2px}
+.items a:hover{border-color:var(--acc)}
+.items b{font-size:16px}.items span{color:var(--mute);font-size:14px}
 </style>
   <div class="card" id="card" aria-live="polite">
     <div class="lock">
@@ -76,17 +82,24 @@ function fill(){
   $('title').textContent=R.title;
   $('note').textContent=R.note||'';
   document.title=R.title+' · Arslan Saleem';
-  $('lt').textContent='Locked';
+  $('lt').textContent=R.items?'Locked · '+R.items.length+' links':'Locked';
 }
 function unlock(){
   if(!R)return;
   const c=$('card');c.classList.add('done');c.textContent='';
   const box=document.createElement('div');box.className='lock';
   box.innerHTML='<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="#ff7a1a"/><path d="M8 10V7a4 4 0 0 1 7.5-2" fill="none" stroke="#ff7a1a" stroke-width="2"/></svg>';
-  const d=document.createElement('div');const b=document.createElement('b');b.textContent='Unlocked';const s=document.createElement('span');s.textContent=R.url;d.append(b,s);box.appendChild(d);
-  const a=document.createElement('a');a.className='open';a.href=R.url;a.target='_blank';a.rel='noopener';a.textContent='Open the resource';
+  const d=document.createElement('div');const b=document.createElement('b');b.textContent='Unlocked';const s=document.createElement('span');s.textContent=R.items?R.items.length+' links below':R.url;d.append(b,s);box.appendChild(d);
+  c.appendChild(box);
+  if(R.items){
+    const ol=document.createElement('ol');ol.className='items';
+    R.items.forEach(it=>{const li=document.createElement('li');const a=document.createElement('a');a.href=it.url;a.target='_blank';a.rel='noopener';const n=document.createElement('b');n.textContent=it.name;const t=document.createElement('span');t.textContent=it.what;a.append(n,t);li.appendChild(a);ol.appendChild(li)});
+    c.appendChild(ol);
+  }else{
+    const a=document.createElement('a');a.className='open';a.href=R.url;a.target='_blank';a.rel='noopener';a.textContent='Open the resource';c.appendChild(a);
+  }
   const p=document.createElement('p');p.className='small';p.textContent='Thanks for the follow. Enjoy it.';
-  c.append(box,a,p);
+  c.appendChild(p);
 }
 $('fol').addEventListener('click',()=>{clicked=true;$('msg').textContent='Come back here after you follow and it unlocks.'});
 const back=()=>{if(clicked&&document.visibilityState=='visible'){clicked=false;mark();setTimeout(unlock,600)}};

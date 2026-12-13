@@ -20,5 +20,43 @@
   "url": "https://github.com/Leonxlnx/taste-skill",
   "note": "An open-source Agent Skill that stops Claude, Codex and Cursor from building the same generic landing page. Real photos, one design system, proper type and spacing. MIT licensed, 129k stars.",
   "for": "Designers & vibe coders"
+ },
+ {
+  "slug": "design-skills",
+  "title": "6 free repos that make your AI a better designer",
+  "note": "All open source on GitHub, all free. Skills and plugins for Claude Code, Codex and Cursor, plus one for Blender.",
+  "for": "Designers using AI",
+  "items": [
+   {
+    "name": "UI UX Pro Max",
+    "what": "Design intelligence for your agent: styles, palettes, font pairings and UX rules. 163k stars",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+   },
+   {
+    "name": "Impeccable",
+    "what": "A design vocabulary for coding agents. Polish, critique and audit commands. 126k stars",
+    "url": "https://github.com/pbakaus/impeccable"
+   },
+   {
+    "name": "Emil Kowalski's skills",
+    "what": "Animation and UI decisions from someone who worked at Vercel and Linear. 65k stars",
+    "url": "https://github.com/emilkowalski/skill"
+   },
+   {
+    "name": "Anthropic skills",
+    "what": "The official skills repo from Anthropic, including frontend design. 207k stars",
+    "url": "https://github.com/anthropics/skills"
+   },
+   {
+    "name": "Vercel agent skills",
+    "what": "Vercel's official skills, including web design guideline reviews. 35k stars",
+    "url": "https://github.com/vercel-labs/agent-skills"
+   },
+   {
+    "name": "Blender MCP",
+    "what": "Lets Claude or any LLM control Blender. 38k stars",
+    "url": "https://github.com/ahujasid/blender-mcp"
+   }
+  ]
  }
 ]
