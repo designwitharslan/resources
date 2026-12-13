@@ -1,3 +1,24 @@
 [
-{"slug": "kenney", "post": "2131899216922562640", "title": "Kenney game assets", "url": "https://kenney.nl/assets", "note": "Free 2D, 3D, UI and audio packs for games. Everything is CC0: use it in personal or commercial games, no credit required.", "for": "Game devs"}
+ {
+  "slug": "kenney",
+  "post": "2131899216922562640",
+  "title": "Kenney game assets",
+  "url": "https://kenney.nl/assets",
+  "note": "Free 2D, 3D, UI and audio packs for games. Everything is CC0: use it in personal or commercial games, no credit required.",
+  "for": "Game devs"
+ },
+ {
+  "slug": "polyhaven",
+  "title": "Poly Haven",
+  "url": "https://polyhaven.com",
+  "note": "Free HDRIs, textures and 3D models for Blender, Unity or anything else. All CC0: use them in any project, commercial included, no credit needed.",
+  "for": "3D artists & game devs"
+ },
+ {
+  "slug": "taste",
+  "title": "Taste Skill",
+  "url": "https://github.com/Leonxlnx/taste-skill",
+  "note": "An open-source Agent Skill that stops Claude, Codex and Cursor from building the same generic landing page. Real photos, one design system, proper type and spacing. MIT licensed, 129k stars.",
+  "for": "Designers & vibe coders"
+ }
 ]
